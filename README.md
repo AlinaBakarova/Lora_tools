@@ -1,1 +1,27 @@
-# Lora_tools
+# ДЗ 3. Вызов инструментов с Qwen3.5-0.8B
+
+ФИО — Иванова Анна Сергеевна
+
+Группа — Б01-000
+
+## Обучение
+
+[Открыть train.ipynb в Google Colab](https://colab.research.google.com/github/AlinaBakarova/Lora_tools/blob/hw03-lora-tools/train.ipynb).
+Выберите GPU T4 и нажмите «Среда выполнения → Выполнить всё» (`Ctrl+F9`).
+
+Ноутбук установит зависимости, скачает [материалы ДЗ](https://github.com/Dustin-RS/LLM_MIPT/tree/mipt_26f/homeworks/hw03_lora_tools), оценит базовую модель, обучит четыре адаптера и выберет лучший по точному совпадению на dev. Итоговый адаптер сохранится в `adapter/`. Последняя ячейка скачает `results.zip` с адаптером, замерами и ответами.
+
+## Предсказания
+
+Выполните из корня репозитория. Если запускали ноутбук, зависимости и данные уже есть. Для отдельного запуска поместите адаптер в `adapter/` и выполните:
+
+```bash
+python -m pip install -r requirements.txt
+mkdir -p data
+curl -fL https://raw.githubusercontent.com/Dustin-RS/LLM_MIPT/1347d27bbeef34551cee8e9ac4983541487af2f4/homeworks/hw03_lora_tools/data/test_inputs.jsonl -o data/test_inputs.jsonl
+```
+
+```bash
+python predict.py --adapter none --input data/test_inputs.jsonl --output test_answers_base.jsonl
+python predict.py --adapter adapter --input data/test_inputs.jsonl --output test_answers.jsonl
+```
