@@ -4,7 +4,7 @@
 
 Группа — Б01-000
 
-Итоговый адаптер — [LoRA r=16 для Qwen3.5-0.8B](https://github.com/AlinaBakarova/Lora_tools/releases/download/hw03-v1/adapter.zip). Точность на dev — 78,67%. [Отчёт и разбор ошибок](report.md).
+Итоговый адаптер — [LoRA r=16 для Qwen3.5-0.8B](https://github.com/AlinaBakarova/Lora_tools/releases/tag/hw03-v1). Точность на dev — 78,67%. [Отчёт и разбор ошибок](report.md).
 
 ## Обучение
 
@@ -19,8 +19,9 @@
 
 ```bash
 python -m pip install -r requirements.txt
-curl -fL https://github.com/AlinaBakarova/Lora_tools/releases/download/hw03-v1/adapter.zip -o adapter.zip
+curl -fL https://github.com/AlinaBakarova/Lora_tools/archive/refs/tags/hw03-v1.zip -o adapter.zip
 python -m zipfile -e adapter.zip .
+mv Lora_tools-hw03-v1 adapter
 mkdir -p data
 curl -fL https://raw.githubusercontent.com/Dustin-RS/LLM_MIPT/1347d27bbeef34551cee8e9ac4983541487af2f4/homeworks/hw03_lora_tools/data/test_inputs.jsonl -o data/test_inputs.jsonl
 ```
